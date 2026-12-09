@@ -14,6 +14,15 @@ updates:
         dependency-type: "production"
         update-types: ["minor", "patch"]
     open-pull-requests-limit: 10
+    # Versions majeures à faire volontairement : @types/node suit le Node de production
+    # (26 LTS), TypeScript et ESLint changent de comportement d'une majeure à l'autre.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
